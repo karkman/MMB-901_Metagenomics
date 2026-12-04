@@ -722,7 +722,7 @@ You need: 8G memory and 8 CPU. Running CheckV will only take a few minutes.
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=8GB
-#SBATCH --account=project_project_2022405
+#SBATCH --account=project_2022405
 
 export PATH="/projappl/project_2022405/checkVv1.1.1/bin:$PATH"
 DB=/scratch/project_2022405/DATABASES/checkv-db-v1.5
