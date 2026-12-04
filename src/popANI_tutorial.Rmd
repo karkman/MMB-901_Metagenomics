@@ -1,5 +1,5 @@
 ---
-  title: "Donor vs FMT and donor vs placebo: popANI"
+title: "Donor vs FMT and donor vs placebo: popANI"
 output: html_document
 ---
   
@@ -13,7 +13,8 @@ Files used:
 ## Load packages and data
 
 First load the `tidyverse` package and read in the metadata and compare files.  
-Make sure the paths are correct. We will run this from the course main folder, so we change the working directory first with `setwd()`. 
+Make sure the paths are correct. We will run this from the course main folder, so we change the working directory first with `setwd()`.  
+And the paths shopuld be relative paths from the course folder.  
 
 ```{r setup}
 library(tidyverse)
@@ -21,14 +22,13 @@ setwd("PATH_TO_COURSE_FOLDER")  # change to your course folder
 
 meta <- read_tsv("doc/metadata.txt", show_col_types = FALSE)
 cmp <- read_tsv("PATH_TO_COURSE_FOLDER/compare_genomeWide_compare.tsv", show_col_types = FALSE)
-taxonomy <- read_tsv("PATH_TO_COURSE_FOLDER//gtdbtk.bac120.summary.tsv", show_col_types = FALSE)
+taxonomy <- read_tsv("PATH_TO_COURSE_FOLDER/gtdbtk.bac120.summary.tsv", show_col_types = FALSE)
 
 ```
 
 ## Clean up
 
-Sample names in the compare file end with .sorted.bam, but metadata names do not. We therefore remove the suffix and classify each sample as donor or recipient (both FMT and placebo). 
-
+Sample names in the compare file end with .sorted.bam, but metadata names do not. We therefore remove the suffix and classify each sample as donor or recipient (both FMT and placebo).  
 We also extract species names from the GTDB-Tk taxonomic classification and adjust the bin identifiers to match those in the inStrain comparison file. Finally, we merge the taxonomy with the comparison data using the bin identifiers, retaining all original comparisons.
 
 ```{r clean}
@@ -54,9 +54,9 @@ cmp <- cmp |>
 
 ## Keep donor-recipient pairs
 
-Then we do some data wrangling before plotting. 
-Each row is a pair of samples. We keep only pairs where one sample is a donor and the other a recipient. The treatment group comes from the recipient side.
-To drop pairs with very little shared coverage, add another `filter(percent_compared >= 0.5)` to the `dr` step. 
+Then we do some data wrangling before plotting.  
+Each row is a pair of samples. We keep only pairs where one sample is a donor and the other a recipient. The treatment group comes from the recipient side.  
+To drop pairs with very little shared coverage, add another `filter(percent_compared >= 0.5)` to the `dr` step.  
 
 ```{r pairs}
 type    <- setNames(meta$type, meta$run)
@@ -93,10 +93,12 @@ dr |>
           panel.grid.major.x = element_blank())
 ```
 
-If the plot for all genomes does not really fit to the screen, you can print it directly into a PDF with `pdf()` or into a PNG with `png()`.
+If the plot for all genomes does not really fit to the screen, you can print it directly into a PDF with `pdf()` or into a PNG with `png()`.  
+You also need to close the graphics device with `graphics.off()` after plotting, otherwise the plot won't be displayed. The width and height are in inches, so you can adjust them to fit your needs.  
+By default the plot is saved to same folder where the R markdown is (`src/`). By using `../` in front of it, we can save it to the course main folder.  
 
 ```{r save_plot}
-pdf("donor_vs_recipients_popANI.pdf", width = 20, height = 10)
+pdf("../donor_vs_recipients_popANI.pdf", width = 20, height = 10)
 
 dr |>
   ggplot(aes(group, popANI_pct)) +
@@ -112,6 +114,9 @@ dr |>
 graphics.off()
 ```
 
+We can also make a heatmap of the mean popANI (%) between donor and recipient samples for each bin, treatment group and timepoint.  
+If the plot does not fit to the screen, use `pdf()` or `png()` like above.  
+
 ```{r heatmap}
 dr |>
   group_by(genome, species, group, timepoint) |>
@@ -126,9 +131,8 @@ dr |>
   theme(panel.grid = element_blank(),
     axis.text.x = element_text(angle = 45, hjust = 1),
     plot.caption = element_text(hjust = 0))
-  
 ```
 
 ## Notes
 
-This tutorial was developed with AI assistance (OpenCode | inkling-2-mini). Code has been reviewed, edited and tested by the course organizers.  
+This tutorial was developed with AI assistance (OpenCode | inkling-2-mini). Code has been reviewed, edited and tested by the course organizers.  
