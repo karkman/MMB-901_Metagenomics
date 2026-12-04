@@ -871,7 +871,7 @@ After that, you can submit the job(s) and wait for them to finish.
 
 [inStrain](https://instrain.readthedocs.io/en/latest/index.html) is a tool that uses a reference set of genomes or our assemblies and Bowtie2 mapping results to identify unique strains in a sample. The previous mapping results of the recipients and donor DF16 against the donor assemblies will be used to identify possible identical strains in the participants.
 
-Move the DF16 mapping files (.bam and .bam.bai) to the 08_RECIPIENTS folder so we have both donor and recipient mapping files in one place.
+Move the DF16 mapping files (`.bam` and `.bam.bai`) to the 08_RECIPIENTS folder so we have both donor and recipient mapping files in one place.
 
 ```bash
 mv pathtoyourdonormapping/*bam* 08_RECIPIENTS/
@@ -883,40 +883,33 @@ Create a list of all the recipient and donor files in your folder.
 ls *bam | cut -f1 -d'.' > accession_list.txt
 ```
 
-Use wc -l to confirm you get the same number of lines as your friend.
+Use `wc -l` to confirm you get the same number of lines as your friend.
 
 ```bash
 wc -l accession_list.txt
 ```
 
-You can also check that your HQ bins have completeness>90 and redundancy <5 by making a new summary file for the HQ bins and viewing it. The second-to-last column is completeness, and the last is redundancy.
-
+You can also check that your HQ bins have completeness > 90 and redundancy < 5 by making a new summary file for the HQ bins and viewing it. The second-to-last column is completeness, and the last is redundancy.  
 Next, create a new scaffold file with only the HQ bins from the contig2bin.tsv file created by DASTool.  
-We will only use the HQ bins or MAGs because we are not interested in strain engraftment in low-quality bins.
+We will only use the HQ bins or MAGs because we are not interested in strain engraftment in low-quality bins.  
 
 ```bash
-
 grep -wFf your_DF16_high_quality_bins.txt your_DF16_DASTool_DASTool_contig2bin.tsv > DF16_DASTool_DASTool_contig2bin_HQBINS_only.tsv
 awk '{print $2}'  DF16_DASTool_DASTool_contig2bin_HQBINS_only.tsv | sort -u > HQbins.txt
 grep -wFf HQbins.txt /scratch/project_2022405/$USER/MMB-901_Metagenomics/06_DASTOOL/DF16/*summary* > HQbins_summary.txt
 less -S HQbins_summary.txt
 ```
 
-Use the wc -l command to check that you have the same number of lines in your your_DF16_high_quality_bins.txt and DF16_DASTool_DASTool_contig2bin_HQBINS_only.tsv files.
-
-```bash
-wc -l 
-```
+Use the `wc -l` command to check that you have the same number of lines in your `your_DF16_high_quality_bins.txt` and `DF16_DASTool_DASTool_contig2bin_HQBINS_only.tsv` files.
 
 #### inStrain profile
 
 Now we are ready with the mapping files, list of donor and recipient accessions and the list of MAGs whose engraftment we are interested in studying.  
-It is time to create the inStrain profiles.  
-inStrain has been installed for you in projappl.  
+It is time to create the inStrain profiles. `inStrain` has been installed for you in projappl.  
 
-Check the [tutorial](https://instrain.readthedocs.io/en/latest/tutorial.html) and create an inStrain profile command using the scaffold file contig2bin.tsv file you generated containing only the HQ bins.  
+Check the [tutorial](https://instrain.readthedocs.io/en/latest/tutorial.html) and create an inStrain profile command using the scaffold file `contig2bin.tsv` you generated containing only the HQ bins.  
 
-Modify the script below to include the correct BAM files for each recipient and donor mapping using your accession_list.txt -file, and the filtered assembly contigs. This can be done in an array script with 40 GB of memory, 2 h of time, and 6 CPUs.  
+Modify the script below to include the correct BAM files for each recipient and donor mapping using your `accession_list.txt` file, and the filtered assembly contigs. This can be done in an array script with 40 GB of memory, 2 h of time, and 12 CPUs.  
 
 ```bash
 export PATH="/projappl/project_2022405/instrain-v1.12.0/bin:$PATH"
