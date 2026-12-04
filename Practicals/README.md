@@ -850,7 +850,7 @@ TF29
 TF45
 ```
 
-Soft link (ln -s) the recipient data from ´/scratch/project_2022405/GutBugsData/08_RECIPIENTS/Data´ to your own ´08_RECIPIENTS´ directory.  Run this command inside your own ´08_RECIPIENTS´ directory.
+Soft link (`ln -s`) the recipient data from `/scratch/project_2022405/GutBugsData/08_RECIPIENTS/Data` to your own `08_RECIPIENTS` directory.  Run this command inside your own `08_RECIPIENTS` directory.
 
 ```bash
 ln -s /scratch/project_2022405/GutBugsData/08_RECIPIENTS/Data/*.fastq.gz .
@@ -871,7 +871,7 @@ After that, you can submit the job(s) and wait for them to finish.
 
 [inStrain](https://instrain.readthedocs.io/en/latest/index.html) is a tool that uses a reference set of genomes or our assemblies and Bowtie2 mapping results to identify unique strains in a sample. The previous mapping results of the recipients and donor DF16 against the donor assemblies will be used to identify possible identical strains in the participants.
 
-Move the DF16 mapping files (`.bam` and `.bam.bai`) to the 08_RECIPIENTS folder so we have both donor and recipient mapping files in one place.
+Move the DF16 mapping files (`.bam` and `.bam.bai`) to the `08_RECIPIENTS` folder so we have both donor and recipient mapping files in one place.
 
 ```bash
 mv pathtoyourdonormapping/*bam* 08_RECIPIENTS/
