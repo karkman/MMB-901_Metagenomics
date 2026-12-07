@@ -67,7 +67,7 @@
 
 | Time | Description | Link |
 | --- | --- | -- |
-| 10-12 | Strain engraftment analysis | [Instructions](README.md#strain-engraftment) |
+| 10-12 | Strain engraftment analysis | [Slides](../lectures/09_strain_engraftment.pdf) |
 | 12-13 | Lunch break | :plate_with_cutlery: |
 | 13-16 | Strain engraftment analysis cont'd | [Instructions](README.md#strain-engraftment) |
 
